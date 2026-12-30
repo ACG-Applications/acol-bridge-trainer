@@ -1364,6 +1364,7 @@
     <button class="tab-btn" onclick="switchTab('shape', this)">Shape</button>
     <button class="tab-btn" onclick="switchTab('cheatsheet', this)">Cheat Sheet</button>
     <button class="tab-btn" onclick="switchTab('glossary', this)">Glossary</button>
+    <button class="tab-btn" onclick="switchTab('howto', this)">How to Play</button>
   </div>
 </header>
 
@@ -1400,6 +1401,10 @@
         <div class="path-step" onclick="switchTab('glossary', null)">
           <span class="ps-num">6</span><span class="ps-label">Glossary</span>
         </div>
+        <span class="path-arrow">&rarr;</span>
+<div class="path-step" onclick="switchTab('howto', null)">
+  <span class="ps-num">7</span><span class="ps-label">How to Play</span>
+</div>
       </div>
     </div>
 
@@ -2027,6 +2032,249 @@
       <div class="glossary-list" id="glossary-list"></div>
     </div>
   </section>
+  <!-- ============================================================ -->
+<!-- TAB 7: HOW THE GAME WORKS                                    -->
+<!-- ============================================================ -->
+<section id="howto-view" class="view-section">
+  <div class="card">
+    <h2>How Bridge Works — the game around the bidding</h2>
+    <p style="font-size:0.95rem; margin-top:0;">
+      The drill teaches you what to <em>bid</em>. This tab explains what happens at the table — who bids first, how the auction ends, who plays which hand, and how tricks are won. Read this once and you can sit down and play a hand.
+    </p>
+  </div>
+
+  <div class="card" style="margin-top:1.25rem;">
+    <h2>1. The table</h2>
+    <p>Bridge is a partnership game for four players. Partners sit <strong>opposite</strong> each other:</p>
+    <div class="shape-visual" style="height:auto; gap:1rem; justify-content:center; align-items:center; flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-weight:700; color:#1b4332;">North</div>
+        <div style="font-size:0.8rem; color:#6b7280;">Partner</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-weight:700; color:#1b4332;">West</div>
+        <div style="font-size:0.8rem; color:#6b7280;">Opponent</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-weight:700; color:#1b4332;">East</div>
+        <div style="font-size:0.8rem; color:#6b7280;">Opponent</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-weight:700; color:#1b4332;">South</div>
+        <div style="font-size:0.8rem; color:#6b7280;">Partner</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem; color:var(--muted);">North–South are one team; East–West are the other. Your partner is the player opposite you.</p>
+  </div>
+
+  <div class="card" style="margin-top:1.25rem;">
+    <h2>2. The deal</h2>
+    <ul class="clean-list">
+      <li>The deck is shuffled and dealt <strong>clockwise</strong>, one card at a time, starting with the player on the dealer's left.</li>
+      <li>Each player ends with <strong>13 cards</strong>.</li>
+      <li>The <strong>dealer</strong> is marked on the board (or rotates: N, E, S, W, N, …).</li>
+      <li>Each player sorts their hand by suit — spades, hearts, diamonds, clubs — and counts their HCP.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:1.25rem;">
+    <h2>3. The auction (bidding)</h2>
+    <p style="margin-top:0;">The <strong>dealer bids first</strong>. Bidding then proceeds <strong>clockwise</strong> until the auction ends.</p>
+    <ul class="clean-list">
+      <li>Each player may <strong>Pass</strong>, make a <strong>bid</strong> (level 1–7 plus a strain), or <strong>Double</strong> / <strong>Redouble</strong> an opponent's bid.</li>
+      <li>A new bid must be <strong>higher than the last bid</strong> — either a higher level, or the same level in a higher-ranking strain.</li>
+      <li>Strain ranking (lowest to highest): <strong>♣ ♦ ♥ ♠ NT</strong>.</li>
+      <li>The auction ends when there are <strong>three consecutive passes</strong> after a bid.</li>
+      <li>If all four players pass without a bid, the hand is <strong>passed out</strong> and redealt.</li>
+    </ul>
+
+    <div class="worked-example">
+      <h3>Worked mini-auction</h3>
+      <div class="we-hand" style="font-size:0.95rem; line-height:1.8;">
+        Dealer: South<br>
+        South: <strong>1NT</strong> &nbsp; West: Pass &nbsp; North: <strong>3NT</strong> &nbsp; East: Pass<br>
+        South: Pass &nbsp; West: Pass &nbsp; → <em>auction ends</em>
+      </div>
+      <div class="we-step"><strong>Final contract:</strong> 3NT by South.</div>
+      <div class="we-step"><strong>Three passes in a row</strong> after North's 3NT end the auction. South's final Pass is the third pass.</div>
+      <div class="we-answer">South must make <strong>9 tricks</strong> in Notrumps.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.25rem;">
+    <h2>4. Declarer and dummy</h2>
+    <p style="margin-top:0;">Once the auction ends, one partnership <strong>won the contract</strong> — that's the <strong>declaring side</strong>. The other side is <strong>defending</strong>.</p>
+    <ul class="clean-list">
+      <li><strong>Declarer</strong> = the first player on the declaring side to have <em>named the final strain</em> (the suit or NT) during the auction.</li>
+      <li><strong>Dummy</strong> = declarer's partner. Dummy's hand is laid <strong>face-up</strong> on the table after the opening lead, and declarer plays both hands.</li>
+      <li>The <strong>opening lead</strong> is made by the player to declarer's <strong>left</strong>. The opening lead is made before dummy goes down.</li>
+    </ul>
+
+    <div class="worked-example">
+      <h3>Who is declarer here?</h3>
+      <div class="we-hand" style="font-size:0.95rem; line-height:1.8;">
+        South: <strong>1♥</strong> &nbsp; West: Pass &nbsp; North: <strong>3♥</strong> &nbsp; East: Pass<br>
+        South: <strong>4♥</strong> &nbsp; West: Pass &nbsp; North: Pass &nbsp; East: Pass
+      </div>
+      <div class="we-step">Final contract: <strong>4♥</strong>. First player on the declaring side to name <em>hearts</em> = <strong>South</strong>.</div>
+      <div class="we-step">So <strong>South is declarer</strong>, <strong>North is dummy</strong>, and <strong>West makes the opening lead</strong> (West is to South's left).</div>
+      <div class="we-answer">South must make <strong>10 tricks</strong> in hearts.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.25rem;">
+    <h2>5. Playing the hand</h2>
+    <ul class="clean-list">
+      <li>The opening leader (defender to declarer's left) plays the first card.</li>
+      <li>Dummy's hand is laid face-up. Declarer plays dummy's cards; dummy stays silent.</li>
+      <li>Players must <strong>follow suit</strong> if they can. If they can't follow suit, they may play <strong>any card</strong> — including a trump (a <strong>ruff</strong>) or discard.</li>
+      <li>The highest card in the <strong>led suit</strong> wins the trick — <em>unless</em> a trump is played, in which case the <strong>highest trump</strong> wins.</li>
+      <li>The winner of a trick <strong>leads to the next trick</strong>.</li>
+      <li>There are 13 tricks in a hand. After 13 tricks, the hand is scored.</li>
+    </ul>
+
+    <div class="edu-note">
+      <strong>Ruffing:</strong> If you're void in the suit led, you can play a trump and win the trick — even if your card is small. That's why suit contracts are so powerful with uneven shapes.
+    </div>
+
+    <div class="edu-note" style="background:#fef3c7; border-left-color:#f59e0b; color:#92400e;">
+      <strong>Revoke:</strong> Failing to follow suit when you <em>can</em> follow suit is a <strong>revoke</strong> — a serious infraction. If you're unsure whether you hold the suit, ask before playing.
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.25rem;">
+    <h2>6. Contract targets — how many tricks you need</h2>
+    <p style="margin-top:0;">The <strong>level</strong> of the contract tells you how many tricks the declaring side must take. Add 6 to the level:</p>
+    <table class="length-table">
+      <thead>
+        <tr><th>Contract level</th><th>Tricks needed</th><th>Common examples</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1-level</strong> (1♣…1NT)</td><td class="pts">7</td><td>1NT, 1♥</td></tr>
+        <tr><td><strong>2-level</strong></td><td class="pts">8</td><td>2♥, 2NT</td></tr>
+        <tr><td><strong>3-level</strong></td><td class="pts">9</td><td><strong>3NT</strong> (the classic game)</td></tr>
+        <tr><td><strong>4-level</strong></td><td class="pts">10</td><td><strong>4♥, 4♠</strong> (game in a major)</td></tr>
+        <tr><td><strong>5-level</strong></td><td class="pts">11</td><td>5♣, 5♦ (game in a minor)</td></tr>
+        <tr><td><strong>6-level (small slam)</strong></td><td class="pts">12</td><td>6♥, 6NT</td></tr>
+        <tr><td><strong>7-level (grand slam)</strong></td><td class="pts">13</td><td>7♠, 7NT — every trick</td></tr>
+      </tbody>
+    </table>
+    <div class="edu-note">
+      <strong>Why 25 HCP matters:</strong> 3NT needs 9 tricks, which is roughly a 50% chance with 25 combined HCP. That's why "25 HCP for game" is the guideline — and why 3NT is the most common game contract.
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.25rem;">
+    <h2>7. Scoring — the short version</h2>
+    <p style="margin-top:0;">You don't need to memorise the whole score table to play. You need to know three things:</p>
+    <ul class="clean-list">
+      <li><strong>Making your contract</strong> = points. Each trick over the required number is an <strong>overtrick</strong> (small bonus).</li>
+      <li><strong>Going down</strong> = points to the opponents for each undertrick, and more if you were <strong>vulnerable</strong> or <strong>doubled</strong>.</li>
+      <li><strong>Game bonus</strong> = the big prize for making 3NT (9 tricks), 4♥/4♠ (10 tricks), or 5♣/5♦ (11 tricks).</li>
+    </ul>
+
+    <table class="length-table">
+      <thead>
+        <tr><th>Result</th><th>Non-vulnerable</th><th>Vulnerable</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>3NT exactly (9 tricks)</td><td class="pts">+400</td><td class="pts">+600</td></tr>
+        <tr><td>4♥ / 4♠ exactly (10 tricks)</td><td class="pts">+420</td><td class="pts">+620</td></tr>
+        <tr><td>5♣ / 5♦ exactly (11 tricks)</td><td class="pts">+400</td><td class="pts">+600</td></tr>
+        <tr><td>Small slam (6-level, 12 tricks)</td><td class="pts">+920 to +980</td><td class="pts">+1430 to +1520</td></tr>
+        <tr><td>Partscore (e.g. 1NT +1 = 8 tricks)</td><td class="pts">+120</td><td class="pts">+120</td></tr>
+        <tr><td>Down one (undoubled)</td><td class="pts">−50</td><td class="pts">−100</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.86rem; color:var(--muted);">Numbers are approximate — exact scoring depends on the contract, overtricks, doubles and vulnerability. The point is: <strong>game contracts are worth a big bonus</strong>, which is why bidding reaches for them.</p>
+  </div>
+
+  <div class="card" style="margin-top:1.25rem;">
+  <h2>8. A worked first hand (1NT contract)</h2>
+  <p style="margin-top:0;">Let's walk through a simple contract end to end.</p>
+  <div class="worked-example">
+    <h3>The auction</h3>
+    <div class="we-hand" style="font-size:0.95rem; line-height:1.8;">
+      South (dealer) opens <strong>1NT</strong> (12–14, balanced).<br>
+      West passes. North raises to <strong>3NT</strong> (13+ HCP, balanced, no 4-card major).<br>
+      East passes. South passes. West passes.
+    </div>
+    <div class="we-step"><strong>Declarer:</strong> South (first to name NT on the declaring side — South bid 1NT first).</div>
+    <div class="we-step"><strong>Dummy:</strong> North. North's hand goes face-up after the opening lead.</div>
+    <div class="we-step"><strong>Opening lead:</strong> West, because West is to South's left.</div>
+  </div>
+  <div class="worked-example">
+    <h3>The play</h3>
+    <div class="we-step"><strong>Trick 1:</strong> West leads a small Spade. North (dummy) plays. East plays. South plays. Highest Spade wins — say, South's A♠.</div>
+    <div class="we-step"><strong>Trick 2:</strong> South won, so South leads. South plays K♦. West, North, East follow suit. K♦ wins.</div>
+    <div class="we-step"><strong>Trick 3:</strong> South leads again. Continues establishing winners.</div>
+    <div class="we-step"><strong>Tricks 4–13:</strong> Alternating leads and defence. Declarer tries to take 9 tricks; defenders try to take 5.</div>
+    <div class="we-answer">If South makes <strong>9+ tricks</strong>, 3NT is made and the declaring side scores the game bonus (e.g. +600 if vulnerable). If South takes only 8, 3NT is <strong>down one</strong> — defenders score 50 (non-vul) or 100 (vul).</div>
+  </div>
+</div>
+
+  <div class="card" style="margin-top:1.25rem;">
+    <h2>9. The vocabulary you'll hear at the table</h2>
+    <div class="glossary-list">
+      <div class="glossary-item">
+        <div class="gi-term">Declarer</div>
+        <div class="gi-def">The player who plays both their own hand and dummy's. First player on the declaring side to name the final strain.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="gi-term">Dummy</div>
+        <div class="gi-def">Declarer's partner. Their hand is placed face-up on the table after the opening lead and declarer plays it.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="gi-term">Opening lead</div>
+        <div class="gi-def">The very first card played in the hand, by the defender to declarer's left.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="gi-term">Trick</div>
+        <div class="gi-def">Four cards, one from each player. Highest card in the led suit wins (or highest trump, if any). 13 tricks in a hand.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="gi-term">Follow suit</div>
+        <div class="gi-def">Play a card of the suit led if you have one. If not, you may play any card.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="gi-term">Ruff</div>
+        <div class="gi-def">Play a trump when you can't follow the led suit, winning the trick with a small trump.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="gi-term">Revoke</div>
+        <div class="gi-def">Failing to follow suit when you can. A serious infraction, usually penalised.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="gi-term">Finesse</div>
+        <div class="gi-def">A play that tries to make a high card (like a Queen) win by hoping a missing higher card sits on your left.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="gi-term">Overtrick</div>
+        <div class="gi-def">A trick taken beyond the contract level. Small bonus.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="gi-term">Undertrick / Down</div>
+        <div class="gi-def">Failing to make the contract. Penalty points to the opponents for each trick short.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="gi-term">Contract</div>
+        <div class="gi-def">The final bid (level + strain), which the declaring side must make.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="gi-term">Declaring side</div>
+        <div class="gi-def">The partnership that won the auction (the side that made the final contract).</div>
+      </div>
+      <div class="glossary-item">
+        <div class="gi-term">Defenders</div>
+        <div class="gi-def">The other partnership. They try to stop the declaring side from making the contract.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="gi-term">Passed out</div>
+        <div class="gi-def">All four players passed without a bid. The hand is redealt.</div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <script>
@@ -3610,6 +3858,9 @@ function switchTab(tabName, btnEl) {
   if (tabName === 'glossary') {
     renderGlossary();
   }
+  if (tabName === 'howto') {
+  // nothing to render — static content
+}
 }
 
 let keyBuffer = '';
